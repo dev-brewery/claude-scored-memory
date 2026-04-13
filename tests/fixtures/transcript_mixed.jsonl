@@ -1,0 +1,2 @@
+{"type":"user","message":{"role":"user","content":"help me commit"}}
+{"type":"assistant","message":{"model":"claude-opus-4-6","stop_reason":"end_turn","content":[{"type":"text","text":"Running a command for you. "},{"type":"tool_use","id":"t1","name":"Bash","input":{"command":"SECRET_TOOL_INVOCATION"}},{"type":"text","text":"That should do it — you're all set."}]}}

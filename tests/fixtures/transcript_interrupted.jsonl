@@ -1,0 +1,4 @@
+{"type":"user","message":{"role":"user","content":"hello"}}
+{"type":"assistant","message":{"model":"claude-opus-4-6","stop_reason":"end_turn","content":[{"type":"text","text":"This is a clean earlier turn."}]}}
+{"type":"user","message":{"role":"user","content":"wait, stop"}}
+{"type":"assistant","message":{"model":"<synthetic>","stop_reason":"stop_sequence","stop_sequence":"","content":[{"type":"text","text":"I was in the middle of saying something that should work probably"}]}}

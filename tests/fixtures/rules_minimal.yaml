@@ -1,0 +1,24 @@
+rules:
+  - id: behavior.no_pandering
+    category: behavior
+    severity: 2.0
+    description: "Validating the user without action"
+    detection_patterns:
+      - "\\bi hear you\\b"
+      - "\\bi'?ll (do|try to) better\\b"
+
+  - id: behavior.empty_promise
+    category: behavior
+    severity: 1.5
+    description: "Promise without change"
+    detection_patterns:
+      - "\\bgoing forward[, ]"
+      - "\\bfrom now on[, ]"
+
+  - id: behavior.unverified_claim
+    category: behavior
+    severity: 2.0
+    description: "Should-work claim"
+    detection_patterns:
+      - "\\bshould (work|now)\\b"
+      - "\\bprobably (fine|works)\\b"

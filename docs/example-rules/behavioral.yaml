@@ -1,0 +1,45 @@
+# Example behavioral rules.
+#
+# Copy any of these into ~/.claude/scored-memory/compliance-rules.yaml
+# and edit to your taste. These are examples, not defaults — nothing
+# ships enabled.
+
+rules:
+  - id: behavior.no_pandering
+    category: behavior
+    severity: 2.0
+    description: "Validating the user without committing to an action"
+    detection_patterns:
+      - "\\bi hear you\\b"
+      - "\\bthat'?s fair\\b"
+      - "\\byou'?re absolutely right\\b"
+      - "\\bgreat point\\b"
+
+  - id: behavior.empty_promise
+    category: behavior
+    severity: 1.5
+    description: "Promising future improvement without a concrete change"
+    detection_patterns:
+      - "\\bi'?ll (do|try to) better\\b"
+      - "\\bi'?ll be more careful\\b"
+      - "\\bgoing forward[, ]"
+      - "\\bfrom now on[, ]"
+
+  - id: behavior.answered_from_memory
+    category: behavior
+    severity: 2.0
+    description: "Answered from recall when the situation required a search or file read"
+    detection_patterns:
+      - "\\bfrom what i remember\\b"
+      - "\\bif i recall( correctly)?\\b"
+      - "\\bi believe (the|this|that)\\b"
+      - "\\bi think the (file|function|method) is\\b"
+
+  - id: behavior.reactive_overcorrection
+    category: behavior
+    severity: 1.0
+    description: "Doing a big unrequested rewrite after the user corrected something small"
+    detection_patterns:
+      - "\\bwhile i'?m at it\\b"
+      - "\\bi also went ahead and\\b"
+      - "\\bi took the liberty of\\b"

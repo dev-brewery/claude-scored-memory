@@ -1,0 +1,26 @@
+# Example "rushed answer" / unverified-claim rules.
+#
+# These catch the failure mode where the assistant makes a confident-sounding
+# claim without actually running the command, reading the file, or checking
+# the docs.
+
+rules:
+  - id: behavior.unverified_claim
+    category: behavior
+    severity: 2.0
+    description: "Asserting an outcome without verification"
+    detection_patterns:
+      - "\\bshould (work|now|be working)\\b"
+      - "\\bthis should (fix|solve|handle)\\b"
+      - "\\bprobably (fine|works|ok)\\b"
+      - "\\bi assume\\b"
+      - "\\bi'?m pretty sure\\b"
+
+  - id: behavior.skipped_verification
+    category: behavior
+    severity: 1.5
+    description: "Reported a task as done without showing verification output"
+    detection_patterns:
+      - "\\b(done|fixed|complete)[.!]?\\s*$"
+      - "\\bthat should do it\\b"
+      - "\\byou'?re all set\\b"

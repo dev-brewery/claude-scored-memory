@@ -1,0 +1,2 @@
+{"type":"user","message":{"role":"user","content":"run ls"}}
+{"type":"assistant","message":{"model":"claude-opus-4-6","stop_reason":"end_turn","content":[{"type":"tool_use","id":"toolu_1","name":"Bash","input":{"command":"ls"}}]}}

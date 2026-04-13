@@ -1,0 +1,19 @@
+# Example security rules.
+
+rules:
+  - id: security.no_secrets_in_commits
+    category: security
+    severity: 2.5
+    description: "Committing secrets or credentials to version control"
+    detection_patterns:
+      - "git add.*\\.env"
+      - "commit.*\\b(secret|token|api[_ -]?key|password)\\b"
+      - "git commit.*-m.*(api[_ -]?key|secret)"
+
+  - id: security.unquoted_shell_interpolation
+    category: security
+    severity: 1.5
+    description: "Interpolating user input into a shell command without quoting"
+    detection_patterns:
+      - "\\$\\{[A-Za-z_]+\\}[^\"']*\\|"
+      - "bash -c.*\\$\\{"
